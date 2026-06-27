@@ -56,6 +56,25 @@ http://127.0.0.1:5000
 uv run pytest
 ```
 
+## Linux Server 與 Docker
+
+Linux 可使用 Gunicorn 的單一多執行緒 worker 啟動 Flask-SocketIO：
+
+```bash
+uv sync --locked
+uv run gunicorn --workers 1 --threads 100 --bind 0.0.0.0:5000 main:app
+```
+
+也可以使用 Docker Compose 建立並在背景啟動服務：
+
+```bash
+docker compose up --build -d
+docker compose ps
+```
+
+服務啟動後可由 `http://伺服器IP:5000` 存取。Compose 設定為
+`restart: unless-stopped`，容器異常停止或伺服器重新啟動後會自動恢復服務。
+
 ## API 測試
 
 所有新聞：

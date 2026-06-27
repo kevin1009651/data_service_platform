@@ -14,4 +14,4 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["uv", "run", "--frozen", "main.py"]
+CMD ["uv", "run", "--frozen", "gunicorn", "--workers", "1", "--threads", "100", "--bind", "0.0.0.0:5000", "main:app"]

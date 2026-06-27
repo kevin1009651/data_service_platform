@@ -9,7 +9,8 @@ dependencies = [
     "flask==3.0.3",
     "flask-login==0.6.3",
     "flask-socketio==5.3.6",
-    "opencv-python==4.10.0.84",
+    "gunicorn==23.0.0; sys_platform != 'win32'",
+    "opencv-python-headless==4.10.0.84",
     "requests==2.32.3",
     "werkzeug==3.0.4",
 ]
