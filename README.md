@@ -1,7 +1,5 @@
 # AI FakeNews Shield：新聞可信度與來源追蹤平台
 
-GitHub Repository：https://github.com/kevin1009651/data_service_platform
-
 GitHub Repository：[kevin1009651/data_service_platform](https://github.com/kevin1009651/data_service_platform)
 
 ## 專案簡介
@@ -25,40 +23,37 @@ AI FakeNews Shield 是一套新聞可信度與來源追蹤資料服務平台。�
 
 ## 啟動方式
 
-建立虛擬環境：
+本專案使用 uv、`pyproject.toml` 與 `uv.lock` 統一管理 Python 版本及套件。
+
+安裝指定的 Python 並同步環境：
 
 ```bash
-python -m venv .venv
-```
-
-Windows PowerShell 啟動虛擬環境：
-
-```bash
-.venv\Scripts\activate
-```
-
-安裝套件：
-
-```bash
-pip install -r requirements.txt
+uv python install
+uv sync --locked
 ```
 
 建立範例資料：
 
 ```bash
-python database/seed.py
+uv run database/seed.py
 ```
 
 啟動網站：
 
 ```bash
-python main.py
+uv run main.py
 ```
 
 瀏覽網站：
 
 ```text
 http://127.0.0.1:5000
+```
+
+執行測試：
+
+```bash
+uv run pytest
 ```
 
 ## API 測試

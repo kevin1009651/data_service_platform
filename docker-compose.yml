@@ -1,7 +1,9 @@
 services:
   web:
     build: .
+    restart: unless-stopped
     ports:
       - "5000:5000"
     volumes:
       - .:/app
+      - /app/.venv

@@ -3,7 +3,7 @@ database/seed.py
 建立範例資料。
 
 執行方式：
-    python database/seed.py
+    uv run database/seed.py
 
 功能：
 1. 初始化資料庫

@@ -1,0 +1,11 @@
+.git
+.github
+.venv
+.uv-cache
+__pycache__
+*.pyc
+.pytest_cache
+*.db
+static/uploads
+tmp
+.pdf_review
