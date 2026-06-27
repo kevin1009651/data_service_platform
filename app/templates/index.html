@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}首頁 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>AI FakeNews Shield</h1>
+    <p>新聞可信度與來源追蹤平台</p>
+    <p class="note">
+        本系統不直接判斷新聞真假，而是提供來源追蹤與風險提示。
+    </p>
+</section>
+
+<section class="card">
+    <h2>搜尋網路新聞</h2>
+    <form method="get" action="{{ url_for('main.search_news') }}" class="news-search-form">
+        <input type="search" name="q" placeholder="例如：人工智慧、地震、選舉" required>
+        <button type="submit" class="btn primary-btn">搜尋並分析</button>
+    </form>
+    <p class="note-text">搜尋結果會從網路新聞 RSS 取得並提供風險提示；分數不等於真假判決。</p>
+</section>
+
+<section class="card">
+    <h2>近期熱門新聞</h2>
+
+    {% if refresh_result and refresh_result.status == "failed" %}
+        <p class="flash-message error">熱門新聞暫時無法更新，目前顯示資料庫中的既有內容。</p>
+    {% endif %}
+
+    {% if articles %}
+        <div class="article-list">
+            {% for article in articles %}
+                <div class="article-card">
+                    <div class="article-header">
+                        <h3>
+                            <a href="{{ url_for('main.article_detail', article_id=article.id) }}">
+                                {{ article.title }}
+                            </a>
+                        </h3>
+
+                        <!-- 依照風險等級顯示不同顏色 -->
+                        <span class="risk-badge {{ article.credibility_level | lower | replace(' ', '-') }}">
+                            {{ article.credibility_level }}
+                        </span>
+                    </div>
+
+                    <p>{{ article.summary }}</p>
+
+                    <div class="meta">
+                        <span>來源：{{ article.source_name }}</span>
+                        <span>日期：{{ article.published_at or "未提供" }}</span>
+                        <span>風險分數：{{ article.risk_score }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>目前沒有新聞資料，請確認網路連線後重新整理，或先執行 seed。</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}註冊 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+    <h1>註冊帳號</h1>
+    <p class="note-text">建立帳號後，你可以收藏新聞並進入個人 Dashboard。</p>
+
+    <form method="post" class="form">
+        <label for="username">使用者名稱</label>
+        <input type="text" id="username" name="username" placeholder="請輸入使用者名稱" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="請輸入 Email" required>
+
+        <label for="password">密碼</label>
+        <input type="password" id="password" name="password" placeholder="至少 6 個字元" required>
+
+        <button type="submit" class="btn primary-btn">註冊</button>
+    </form>
+
+    <p class="auth-link">
+        已經有帳號？ <a href="{{ url_for('auth.login') }}">前往登入</a>
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}管理員後台 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>管理員後台</h1>
+    <p>這裡可以手動執行 Demo 新聞爬蟲，並查看爬蟲紀錄。</p>
+    <p class="note">目前登入角色：{{ current_user.role }}</p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card"><h3>新聞總數</h3><p>{{ article_count }}</p></div>
+    <div class="stat-card"><h3>新聞來源數</h3><p>{{ source_count }}</p></div>
+</section>
+
+<section class="card">
+    <h2>執行新聞爬蟲</h2>
+    <p>按下按鈕後，系統會讀取 <code>data/sample_news.html</code>，解析新聞內容並寫入 SQLite。</p>
+    <form method="post">
+        <button type="submit" class="btn primary-btn">執行 Demo 新聞爬蟲</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>最近爬蟲紀錄</h2>
+    {% if logs %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>ID</th><th>來源</th><th>狀態</th><th>訊息</th><th>新聞數</th><th>時間</th></tr></thead>
+                <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.id }}</td><td>{{ log.source_name }}</td>
+                        <td><span class="status-badge {{ log.status }}">{{ log.status }}</span></td>
+                        <td>{{ log.message }}</td><td>{{ log.article_count }}</td><td>{{ log.created_at }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>目前沒有爬蟲紀錄。</p>
+    {% endif %}
+</section>
+{% endblock %}

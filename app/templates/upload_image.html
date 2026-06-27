@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}圖片分析與新聞搜尋 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>AI Vision Service</h1>
+    <p>上傳新聞圖片後，系統會分析圖片品質與人臉數量，並依你提供的圖片關鍵字搜尋相關新聞。</p>
+    <p class="note">OpenCV 不會自動理解圖片事件，也不判斷圖片真假；請輸入圖片中的人物、地點或事件名稱。</p>
+</section>
+
+<section class="card">
+    <h2>上傳新聞圖片</h2>
+    <form method="post" enctype="multipart/form-data" class="form">
+        <label for="image">選擇圖片（最大 8 MB）</label>
+        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg" required>
+
+        <label for="keyword">相關新聞關鍵字（選填）</label>
+        <input type="text" id="keyword" name="keyword" value="{{ keyword }}"
+               placeholder="例如：人工智慧、某位人物、地震地點">
+        <p class="note-text">若填寫關鍵字，圖片分析完成後會同時搜尋網路新聞。</p>
+
+        <button type="submit" class="btn primary-btn">分析圖片並搜尋新聞</button>
+    </form>
+</section>
+
+{% if analysis_result %}
+<section class="card">
+    <h2>本次圖片分析結果</h2>
+    <div class="preview-box">
+        <img src="{{ url_for('static', filename='uploads/' + uploaded_filename) }}"
+             alt="使用者上傳的圖片" class="uploaded-preview">
+    </div>
+    <div class="analysis-grid">
+        <div class="analysis-card"><h3>人臉數量</h3><p>{{ analysis_result.face_count }}</p></div>
+        <div class="analysis-card"><h3>模糊分數</h3><p>{{ analysis_result.blur_score }}</p></div>
+        <div class="analysis-card"><h3>亮度</h3><p>{{ analysis_result.brightness }}</p></div>
+        <div class="analysis-card"><h3>邊緣密度</h3><p>{{ analysis_result.edge_density }}</p></div>
+        <div class="analysis-card"><h3>圖片品質</h3><p>{{ analysis_result.image_quality }}</p></div>
+    </div>
+    {% if analysis_result.warnings %}
+    <div class="warning-box"><h3>系統提示</h3><ul>{% for warning in analysis_result.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>
+    {% else %}
+    <p class="note-text">目前沒有明顯圖片品質警示。</p>
+    {% endif %}
+</section>
+{% endif %}
+
+{% if news_result and news_result.status == "success" %}
+<section class="result-summary">「{{ keyword }}」找到 {{ news_result.found }} 筆相關新聞，新增 {{ news_result.saved }} 筆。</section>
+{% endif %}
+
+{% if related_articles %}
+<section class="card">
+    <h2>相關新聞</h2>
+    <p class="note-text">以下結果來自你輸入的關鍵字，不是由 OpenCV 自動辨識圖片語意。</p>
+    <div class="article-list">
+    {% for article in related_articles %}
+        <div class="article-card">
+            <div class="article-header">
+                <h3><a href="{{ url_for('main.article_detail', article_id=article.id) }}">{{ article.title }}</a></h3>
+                <span class="risk-badge {{ article.credibility_level | lower | replace(' ', '-') }}">{{ article.credibility_level }}</span>
+            </div>
+            <p>{{ article.summary }}</p>
+            <div class="meta"><span>來源：{{ article.source_name }}</span><span>日期：{{ article.published_at or "未提供" }}</span><span>風險分數：{{ article.risk_score }}</span></div>
+        </div>
+    {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>最近圖片分析紀錄</h2>
+    {% if records %}
+    <div class="table-wrapper"><table class="data-table">
+        <thead><tr><th>ID</th><th>圖片</th><th>人臉</th><th>模糊分數</th><th>亮度</th><th>邊緣密度</th><th>品質</th><th>時間</th></tr></thead>
+        <tbody>{% for item in records %}<tr>
+            <td>{{ item.id }}</td><td><a href="{{ url_for('static', filename='uploads/' + item.filename) }}" target="_blank">查看圖片</a></td>
+            <td>{{ item.face_count }}</td><td>{{ item.blur_score }}</td><td>{{ item.brightness }}</td><td>{{ item.edge_density }}</td>
+            <td><span class="quality-badge {{ item.image_quality | lower }}">{{ item.image_quality }}</span></td><td>{{ item.created_at }}</td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p>目前沒有圖片分析紀錄。</p>{% endif %}
+</section>
+{% endblock %}

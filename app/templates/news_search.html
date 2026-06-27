@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}網路新聞搜尋 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>網路新聞搜尋</h1>
+    <p>輸入關鍵字，系統會抓取相關新聞並提供來源與風險提示。</p>
+</section>
+
+<section class="card">
+    <form method="get" class="news-search-form">
+        <input type="search" name="q" value="{{ keyword }}" placeholder="輸入新聞關鍵字" required>
+        <button type="submit" class="btn primary-btn">搜尋</button>
+    </form>
+    <p class="note-text">提醒：風險分數依標題用詞、作者、日期、內容完整度與來源資料計算，不代表新聞已被判定為真或假。</p>
+</section>
+
+{% if result and result.status == "success" %}
+<section class="result-summary">
+    找到 {{ result.found }} 筆，新增 {{ result.saved }} 筆，既有 {{ result.skipped }} 筆。
+</section>
+{% endif %}
+
+{% if articles %}
+<section class="card">
+    <h2>「{{ keyword }}」的相關新聞</h2>
+    <div class="article-list">
+        {% for article in articles %}
+        <div class="article-card">
+            <div class="article-header">
+                <h3><a href="{{ url_for('main.article_detail', article_id=article.id) }}">{{ article.title }}</a></h3>
+                <span class="risk-badge {{ article.credibility_level | lower | replace(' ', '-') }}">{{ article.credibility_level }}</span>
+            </div>
+            <p>{{ article.summary }}</p>
+            <div class="meta">
+                <span>來源：{{ article.source_name }}</span>
+                <span>日期：{{ article.published_at or "未提供" }}</span>
+                <span>風險分數：{{ article.risk_score }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% elif keyword and result and result.status == "success" %}
+<section class="card"><p>目前找不到符合此關鍵字的新聞。</p></section>
+{% endif %}
+{% endblock %}

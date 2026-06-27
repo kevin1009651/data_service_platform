@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+.venv/
+venv/
+.uv-cache/
+
+# SQLite database
+*.db
+
+# Uploaded files
+static/uploads/*
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+
+# Temporary files
+tmp/
+.pdf_review/
+
+# Operating system
+.DS_Store
+Thumbs.db

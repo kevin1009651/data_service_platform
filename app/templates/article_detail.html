@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}新聞詳細資料{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ article.title }}</h1>
+
+    <div class="meta detail-meta">
+        <span>來源：{{ article.source_name }}</span>
+        <span>作者：{{ article.author or "未提供" }}</span>
+        <span>日期：{{ article.published_at or "未提供" }}</span>
+    </div>
+
+    <p class="summary">{{ article.summary }}</p>
+
+    <hr>
+
+    <p>{{ article.content }}</p>
+
+    <hr>
+
+    <h2>可信度風險提示</h2>
+    <p>
+        <strong>風險等級：</strong>
+        <span class="risk-badge {{ article.credibility_level | lower | replace(' ', '-') }}">
+            {{ article.credibility_level }}
+        </span>
+    </p>
+    <p><strong>風險分數：</strong>{{ article.risk_score }}</p>
+    <p><strong>風險原因 JSON：</strong>{{ article.risk_reasons }}</p>
+
+    <p>
+        <strong>原始網址：</strong>
+        <a href="{{ article.url }}" target="_blank">{{ article.url }}</a>
+    </p>
+
+    <div class="action-area">
+        {% if current_user.is_authenticated %}
+            <form method="post" action="{{ url_for('auth.bookmark_article', article_id=article.id) }}">
+                <button type="submit" class="btn primary-btn">收藏這則新聞</button>
+            </form>
+        {% else %}
+            <p class="note-text">登入後可以收藏這則新聞。</p>
+            <a href="{{ url_for('auth.login') }}" class="btn primary-btn">前往登入</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

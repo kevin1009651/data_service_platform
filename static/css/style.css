@@ -1,0 +1,373 @@
+/*
+static/css/style.css
+全站共用樣式。
+使用簡單深色科技風，避免依賴外部 CSS 套件。
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #020617;
+    padding: 16px 32px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.nav-brand a {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f8fafc;
+}
+
+.nav-links a {
+    margin-left: 16px;
+    color: #cbd5e1;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 32px auto;
+}
+
+.hero {
+    padding: 32px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    margin-top: 0;
+    font-size: 40px;
+}
+
+.note {
+    color: #facc15;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.article-list {
+    display: grid;
+    gap: 16px;
+}
+
+.article-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.article-header h3 {
+    margin: 0;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.detail-meta {
+    margin-bottom: 16px;
+}
+
+.summary {
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.low-risk {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.medium-risk {
+    background: #713f12;
+    color: #fde68a;
+}
+
+.high-risk {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+pre {
+    background: #020617;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+/* -----------------------------
+   第二階段：登入、註冊、Dashboard 樣式
+----------------------------- */
+
+.flash-wrapper {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.flash-message.success {
+    background: #14532d;
+    color: #bbf7d0;
+    border: 1px solid #22c55e;
+}
+
+.flash-message.error {
+    background: #7f1d1d;
+    color: #fecaca;
+    border: 1px solid #ef4444;
+}
+
+.auth-card {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.form {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form label {
+    color: #cbd5e1;
+    font-weight: bold;
+}
+
+.form input {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+    text-decoration: none;
+}
+
+.danger-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.danger-btn:hover {
+    background: #b91c1c;
+}
+
+.auth-link {
+    margin-top: 18px;
+    color: #cbd5e1;
+}
+
+.demo-box {
+    margin-top: 24px;
+    padding: 16px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    color: #cbd5e1;
+}
+
+.note-text {
+    color: #94a3b8;
+}
+
+.action-area {
+    margin-top: 24px;
+}
+
+.inline-form {
+    margin-top: 12px;
+}
+
+/* -----------------------------
+   第三階段：管理員後台與爬蟲紀錄樣式
+----------------------------- */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.stat-card h3 { margin-top: 0; color: #cbd5e1; }
+.stat-card p { font-size: 36px; font-weight: bold; margin: 0; color: #93c5fd; }
+.table-wrapper { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.data-table th,
+.data-table td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
+.data-table th { color: #f8fafc; background: #020617; }
+.data-table td { color: #cbd5e1; }
+.status-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+.status-badge.success { background: #14532d; color: #bbf7d0; }
+.status-badge.failed { background: #7f1d1d; color: #fecaca; }
+code { background: #020617; padding: 2px 6px; border-radius: 6px; color: #93c5fd; }
+
+@media (max-width: 640px) {
+    .stats-grid { grid-template-columns: 1fr; }
+}
+
+/* 網路新聞搜尋 */
+.news-search-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.news-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+.news-search-form .btn { margin-top: 0; }
+
+.result-summary {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #2563eb;
+    border-radius: 12px;
+    background: #172554;
+    color: #bfdbfe;
+}
+
+@media (max-width: 640px) {
+    .news-search-form { align-items: stretch; flex-direction: column; }
+}
+
+/* OpenCV 圖片分析 */
+.preview-box { margin-bottom: 20px; }
+.uploaded-preview { max-width: 420px; width: 100%; border-radius: 14px; border: 1px solid #334155; display: block; }
+.analysis-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.analysis-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; }
+.analysis-card h3 { margin-top: 0; color: #cbd5e1; font-size: 15px; }
+.analysis-card p { font-size: 26px; font-weight: bold; margin: 0; color: #93c5fd; }
+.warning-box { margin-top: 20px; background: #713f12; color: #fde68a; border: 1px solid #facc15; border-radius: 12px; padding: 16px; }
+.warning-box h3 { margin-top: 0; }
+.quality-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+.quality-badge.normal { background: #14532d; color: #bbf7d0; }
+.quality-badge.low { background: #7f1d1d; color: #fecaca; }
+
+@media (max-width: 900px) {
+    .analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Flask-SocketIO 即時客服 */
+.chat-card { max-width: 860px; margin-inline: auto; }
+.chat-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.chat-heading h1 { margin: 0 0 8px; }
+.connection-status { border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; }
+.connection-status.connecting { background: #713f12; color: #fde68a; }
+.connection-status.online { background: #14532d; color: #bbf7d0; }
+.connection-status.offline { background: #7f1d1d; color: #fecaca; }
+.chat-messages { height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin: 20px 0; padding: 16px; background: #020617; border: 1px solid #334155; border-radius: 14px; }
+.chat-message { align-self: flex-start; max-width: min(75%, 600px); padding: 12px 14px; background: #1e293b; border: 1px solid #334155; border-radius: 4px 14px 14px; }
+.chat-message.mine { align-self: flex-end; background: #1e3a8a; border-color: #2563eb; border-radius: 14px 4px 14px 14px; }
+.chat-message-meta { display: flex; flex-wrap: wrap; gap: 10px; color: #94a3b8; font-size: 12px; }
+.chat-message p { margin: 7px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty-chat { margin: auto; color: #94a3b8; }
+.chat-form label { display: block; margin-bottom: 8px; font-weight: bold; }
+.chat-compose { display: flex; align-items: stretch; gap: 12px; }
+.chat-compose textarea { flex: 1; resize: vertical; min-height: 54px; padding: 12px 14px; border: 1px solid #334155; border-radius: 10px; background: #020617; color: #e5e7eb; font: inherit; }
+.chat-compose textarea:focus { outline: none; border-color: #60a5fa; }
+.chat-compose .btn { margin-top: 0; }
+.chat-counter { display: block; margin-top: 6px; color: #94a3b8; font-size: 12px; text-align: right; }
+.chat-error { margin: 0 0 12px; padding: 10px 12px; color: #fecaca; background: #7f1d1d; border-radius: 8px; }
+
+@media (max-width: 640px) {
+    .navbar { align-items: flex-start; padding: 16px; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    .chat-message { max-width: 90%; }
+    .chat-compose { flex-direction: column; }
+}

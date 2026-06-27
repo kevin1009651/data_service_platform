@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}即時客服 - AI FakeNews Shield{% endblock %}
+
+{% block content %}
+<section class="card chat-card" data-current-user="{{ current_user.username }}">
+    <div class="chat-heading">
+        <div>
+            <h1>即時客服</h1>
+            <p class="note-text">登入身分：{{ current_user.username }}</p>
+        </div>
+        <span id="chat-status" class="connection-status connecting" role="status">
+            連線中…
+        </span>
+    </div>
+
+    <div id="chat-messages" class="chat-messages" aria-live="polite">
+        {% if messages %}
+            {% for item in messages %}
+                <article class="chat-message{% if item.user_id == current_user.id|int %} mine{% endif %}"
+                         data-message-id="{{ item.id }}">
+                    <div class="chat-message-meta">
+                        <strong>{{ item.username }}</strong>
+                        <time>{{ item.created_at }}</time>
+                    </div>
+                    <p>{{ item.message }}</p>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p id="empty-chat" class="empty-chat">目前還沒有訊息，歡迎開始對話。</p>
+        {% endif %}
+    </div>
+
+    <p id="chat-error" class="chat-error" role="alert" hidden></p>
+
+    <form id="chat-form" class="chat-form">
+        <label for="chat-input">訊息</label>
+        <div class="chat-compose">
+            <textarea id="chat-input" name="message" rows="2" maxlength="500"
+                      placeholder="輸入訊息，按 Enter 傳送…" required></textarea>
+            <button type="submit" class="btn primary-btn">傳送</button>
+        </div>
+        <span id="chat-counter" class="chat-counter">0 / 500</span>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
